@@ -21,8 +21,6 @@
 end
 } def
 
-/over {exch dup rot} def
-
 % S pref -> bool
 /prefix? {
   dup length
