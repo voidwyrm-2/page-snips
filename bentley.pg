@@ -1,0 +1,138 @@
+% An implementtion of a little text-based game
+% someone made based on their cat
+
+/~str (strings) import def
+(io) importdef
+(os) importdef
+
+% V [...] -> bool
+/has? {
+1 dict begin
+  exch
+  /v exch def
+
+  [{v exch eq} forall]
+
+  dup length 2 mod 0 ne
+  {false exch}
+  if
+
+  {or} forall
+end
+} def
+
+/over {exch dup rot} def
+
+% S pref -> bool
+/prefix? {
+  dup length
+  rot
+  dup length
+  exch
+  -rot
+  over
+  gt
+  {pop pop pop false}
+  {0 exch 1 exch slice eq}
+  ifelse
+} def
+
+/input {
+  print
+  ~os.stdin
+  ~io.f-readline
+  ~str.lower
+} def
+
+
+/start {
+  (Your name is Bentley) =
+  (You are a mischevious, yet loveable Bengal cat) =
+  (You have just woken up from a nap, and you are hungry!) =
+  (It is time to look for a snack!) =
+
+  {
+    (\nDo you head to the Kitchen or the Garbage?: )
+    input
+
+    dup (kitchen) eq
+    {pop kitchen exit}
+    if
+
+    (garbage) eq
+    {(\nYou found nothing and got in trouble, try again.) =}
+    if
+  } loop
+} def
+
+/kitchen {
+  (\nYou enter the Kitchen and smell something delicious) =
+
+  {
+    (\nDo you 'jump' on the counter to see whats there or 'scream' into the void for mom and dad to feed you: )
+    input
+
+    dup [(jump) (counter) (see whats there)] has?
+    {pop counter-top exit}
+    if
+
+    [(scream) (meow) (scream into the void)] has?
+    {
+      (\nmommy comes running to give you a treat. You win. Belly Satisfied.) =
+      exit
+    } if
+
+    (\nYou sit in the kitchen patiently waiting for them to feed you..they never come..try again!) =
+  } loop
+} def
+
+/counter-top {
+  {
+    (You are in dangerous waters now...) =
+
+    (\nDo you 'snatch' one of daddies donuts from on top of the microwave or try to open the cupboard?: )
+    input
+
+    dup
+    [
+      (snatch)
+      (donuts)
+      (steal donuts)
+      (snatch one of daddies donuts)
+    ] has?
+    {
+      pop
+      (You're in big trouble now, daddy heard and came running! Game Over!) =
+      exit
+    } if
+
+    [
+      (try)
+      (open)
+      (cupboard)
+      (try to open the cupboard)
+    ] has?
+    {
+      (Xena heard you and ran to daddy now he's coming..escape and try again!) =
+    } if
+
+    (\nIn your confusion you fall off the counter..try again) =
+  } loop
+} def
+
+/play-again {
+  (\n So close! ..try again? \n Yes or No: )
+  input
+  dup ==
+  (y) prefix?
+} def
+
+{
+  start
+
+  play-again not
+  {
+    (Full bellies don't come easy. Better luck next time) =
+    exit
+  } if
+} loop

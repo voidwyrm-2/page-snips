@@ -1,0 +1,19 @@
+% An implementation of the classic
+% 99 bottles of beer program
+
+/99bb {
+1 dict begin
+  /n 99 def
+
+  {
+    n dup dup 1 sub
+    (%f bottles of beer on the wall, %f bottles of beer!
+Take one down, pass it around, %f bottles of beer on the wall!\n) printf
+
+    /n n 1 sub def
+    n 0 eq {exit} if
+  } loop
+end
+} def
+
+99bb

@@ -1,0 +1,51 @@
+% An implementtion of Python's zipmap
+
+/min {
+0 dict begin
+  /b exch def
+  /a exch def
+
+  a b lt
+  {a}
+  {b}
+  ifelse
+end
+} def
+
+/zipmap {
+0 dict begin
+  /values exch def
+  /keys exch def
+  /len
+    keys length
+    values length
+    min 
+  def
+
+  len dict
+  begin
+    0 1 len 1 sub
+    {
+      dup
+      keys exch get
+      exch
+      values exch get
+      def
+    } for
+
+    this
+  end
+end
+} def
+
+
+[/a /b /c /d] [10 20 30 40] zipmap
+
+begin
+(SYMBOLS:)=
+symbols
+{
+  dup
+  load
+  ( %f: %d\n) printf
+} forall
